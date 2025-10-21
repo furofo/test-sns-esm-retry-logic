@@ -1,5 +1,6 @@
 import json
 import logging
+import time
 
 # Set up logging
 logger = logging.getLogger()
@@ -110,7 +111,8 @@ def lambda_handler(event, context):
     print(f"\n📊 PROCESSING SUMMARY:")
     print(f"   Total messages processed: {processed_messages}")
     print(f"   Anime characters found: {anime_characters_found}")
-    
+    #sleep for 40 seconds to allow for visibility timeout testing
+    time.sleep(40)
     return {
         'statusCode': 200,
         'body': json.dumps({
@@ -145,3 +147,4 @@ if __name__ == "__main__":
     # Test the handler
     result = lambda_handler(test_event, None)
     print(f"\nFunction result: {result}")
+

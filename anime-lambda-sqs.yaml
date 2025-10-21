@@ -5,7 +5,7 @@ Parameters:
   LambdaCodeBucket:
     Type: String
     Description: S3 bucket containing Lambda deployment package
-    Default: anime-lambda-code-bucket
+    Default: anime-lambda-code
 
 Resources:
   # SQS Queue
@@ -13,12 +13,11 @@ Resources:
     Type: AWS::SQS::Queue
     Properties:
       QueueName: anime-character-queue
-      VisibilityTimeout: 300
+      VisibilityTimeout: 60
       MessageRetentionPeriod: 1209600  # 14 days
-      ReceiveMessageWaitTimeSeconds: 20  # Enable long polling
       RedrivePolicy:
         deadLetterTargetArn: !GetAtt AnimeDeadLetterQueue.Arn
-        maxReceiveCount: 3
+        maxReceiveCount: 1
 
   # Dead Letter Queue
   AnimeDeadLetterQueue:
@@ -74,8 +73,7 @@ Resources:
     Properties:
       EventSourceArn: !GetAtt AnimeQueue.Arn
       FunctionName: !Ref AnimeCheckerFunction
-      BatchSize: 10
-      MaximumBatchingWindowInSeconds: 5
+      BatchSize: 1
       Enabled: true
       # FunctionResponseTypes: ["ReportBatchItemFailures"]  # Uncomment for partial batch failure handling
 
